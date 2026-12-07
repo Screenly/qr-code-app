@@ -9,6 +9,8 @@ import {
   signalReady,
 } from '@screenly/edge-apps'
 
+import { parseCustomUTMParams } from './utm'
+
 interface QRCodeOptions {
   type: 'svg'
   color?: {
@@ -36,6 +38,7 @@ function generateQrCode(
 window.onload = function () {
   const url = getSettingWithDefault<string>('url', '')
   const enableUtm = getSettingWithDefault<boolean>('enable_utm', false)
+  const customUtmParams = getSettingWithDefault<string>('custom_utm_params', '')
   const headline = getSettingWithDefault<string>('headline', '')
   const callToAction = getSettingWithDefault<string>('call_to_action', '')
 
@@ -58,8 +61,12 @@ window.onload = function () {
     ctaElement.textContent = callToAction
   }
 
-  // Add UTM parameters to URL if enabled
-  const finalUrl = addUTMParamsIf(url, enableUtm)
+  // Add UTM parameters to URL if enabled, with custom tags overriding defaults
+  const finalUrl = addUTMParamsIf(
+    url,
+    enableUtm,
+    parseCustomUTMParams(customUtmParams),
+  )
 
   generateQrCode(
     finalUrl,

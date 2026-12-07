@@ -15,6 +15,17 @@ settings:
     optional: true
     help_text: |
       Enter a short call-to-action text (e.g., "Scan to visit", "Scan here", "Point your camera").
+  custom_utm_params:
+    type: string
+    default_value: ''
+    title: Custom UTM Tags
+    optional: true
+    help_text:
+      properties:
+        advanced: true
+        help_text: Comma-separated UTM tags to append when UTM is enabled, e.g. "utm_campaign=summer_sale,utm_content=lobby". The utm_ prefix is added if missing; names may only use letters, digits, _ and -. Tags override the defaults (utm_source, utm_medium, utm_location, utm_placement) with the same name.
+        type: string
+      schema_version: 1
   display_errors:
     type: string
     default_value: 'false'

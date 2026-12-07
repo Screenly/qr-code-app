@@ -40,13 +40,14 @@ gh release create v26.10.0 --verify-tag --generate-notes --title v26.10.0
 
 The app accepts the following settings via `screenly.yml`:
 
-| Setting          | Description                               | Type               | Default                                  |
-| ---------------- | ----------------------------------------- | ------------------ | ---------------------------------------- |
-| `call_to_action` | Instruction text below headline           | optional           | `Scan to visit`                          |
-| `display_errors` | Display detailed error messages on screen | optional, advanced | `false`                                  |
-| `enable_utm`     | Add UTM tracking parameters (true/false)  | optional, advanced | `true`                                   |
-| `headline`       | Main message displayed above QR code      | required           | `Visit our website for exclusive offers` |
-| `url`            | The URL to encode in the QR code          | required           | `https://www.screenly.io/`               |
+| Setting             | Description                               | Type               | Default                                  |
+| ------------------- | ----------------------------------------- | ------------------ | ---------------------------------------- |
+| `call_to_action`    | Instruction text below headline           | optional           | `Scan to visit`                          |
+| `custom_utm_params` | Comma-separated custom UTM tags           | optional, advanced | _(empty)_                                |
+| `display_errors`    | Display detailed error messages on screen | optional, advanced | `false`                                  |
+| `enable_utm`        | Add UTM tracking parameters (true/false)  | optional, advanced | `true`                                   |
+| `headline`          | Main message displayed above QR code      | required           | `Visit our website for exclusive offers` |
+| `url`               | The URL to encode in the QR code          | required           | `https://www.screenly.io/`               |
 
 ### UTM Parameters
 
@@ -56,6 +57,20 @@ When `enable_utm` is enabled, the following parameters are automatically added:
 - `utm_medium=digital-signage`
 - `utm_location` - Screen location from metadata
 - `utm_placement` - Screen hostname from metadata
+
+#### Custom UTM Tags
+
+Use `custom_utm_params` to add your own tags as a comma-separated list of `key=value` pairs:
+
+```text
+utm_campaign=summer_sale,utm_content=lobby_screen
+```
+
+- The `utm_` prefix is added if omitted (`campaign=summer_sale` becomes `utm_campaign=summer_sale`).
+- A custom tag with the same name as a default (e.g. `utm_source=instore`) overrides it.
+- Tag names may only contain letters, digits, `_` and `-`. Entries with other characters, or missing a key or value, are ignored.
+- Values can't contain commas, since commas separate the tags.
+- Custom tags are only applied when `enable_utm` is enabled.
 
 ## Development
 
