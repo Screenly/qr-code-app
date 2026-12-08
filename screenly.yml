@@ -55,6 +55,12 @@ settings:
     optional: false
     help_text: |
       Enter the main headline that describes what the QR code links to. This can be a full sentence (e.g., "Visit our website for exclusive offers", "Download our app to get started", "View our full menu and daily specials").
+  sentry_dsn:
+    type: secret
+    title: Sentry Client Key
+    optional: true
+    is_global: true
+    help_text: Sentry Client Key from Sentry SDK for error capturing.
   url:
     type: string
     default_value: https://www.screenly.io/

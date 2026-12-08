@@ -2,6 +2,7 @@ import './css/style.css'
 
 import QRCode from 'qrcode'
 import {
+  setupSentry,
   setupTheme,
   addUTMParamsIf,
   getSettingWithDefault,
@@ -43,6 +44,7 @@ window.onload = function () {
   const callToAction = getSettingWithDefault<string>('call_to_action', '')
 
   // Setup error handling with panic-overlay
+  setupSentry('qr-code-app')
   setupErrorHandling()
 
   // Setup branding colors using the library
